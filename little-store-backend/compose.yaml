@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    image: little-store-backend:local
+    ports:
+      - "8091:8080"
+    environment:
+      APP_ENV: development
+      LOG_FORMAT: json
+      DATABASE_PATH: /data/little_store.db
+    volumes:
+      - little_store_backend_sqlite:/data
+
+volumes:
+  little_store_backend_sqlite:

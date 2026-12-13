@@ -1,0 +1,686 @@
+basePath: /
+definitions:
+  github_com_william-franco_little-store-backend_internal_httputil.ErrorBody:
+    properties:
+      message:
+        type: string
+    type: object
+  github_com_william-franco_little-store-backend_internal_model.AuthResponse:
+    properties:
+      accessToken:
+        type: string
+      refreshToken:
+        type: string
+      user:
+        $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_model.User'
+    type: object
+  github_com_william-franco_little-store-backend_internal_model.Cart:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_model.CartItem'
+        type: array
+      total:
+        type: number
+    type: object
+  github_com_william-franco_little-store-backend_internal_model.CartItem:
+    properties:
+      description:
+        type: string
+      id:
+        type: integer
+      lineTotal:
+        type: number
+      productId:
+        type: integer
+      productName:
+        type: string
+      quantity:
+        type: integer
+      unitPrice:
+        type: number
+    type: object
+  github_com_william-franco_little-store-backend_internal_model.OrderDetail:
+    properties:
+      createdAt:
+        type: string
+      id:
+        type: integer
+      items:
+        items:
+          $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_model.OrderItem'
+        type: array
+      status:
+        type: string
+      total:
+        type: number
+    type: object
+  github_com_william-franco_little-store-backend_internal_model.OrderItem:
+    properties:
+      id:
+        type: integer
+      lineTotal:
+        type: number
+      productId:
+        type: integer
+      productName:
+        type: string
+      quantity:
+        type: integer
+      unitPrice:
+        type: number
+    type: object
+  github_com_william-franco_little-store-backend_internal_model.OrderSummary:
+    properties:
+      createdAt:
+        type: string
+      id:
+        type: integer
+      status:
+        type: string
+      total:
+        type: number
+    type: object
+  github_com_william-franco_little-store-backend_internal_model.Product:
+    properties:
+      createdAt:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      price:
+        type: number
+      updatedAt:
+        type: string
+    type: object
+  github_com_william-franco_little-store-backend_internal_model.TokenResponse:
+    properties:
+      accessToken:
+        type: string
+      refreshToken:
+        type: string
+    type: object
+  github_com_william-franco_little-store-backend_internal_model.User:
+    properties:
+      createdAt:
+        type: string
+      email:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  internal_handler.addCartItemRequest:
+    properties:
+      productId:
+        type: integer
+      quantity:
+        type: integer
+    type: object
+  internal_handler.addFavoriteRequest:
+    properties:
+      productId:
+        type: integer
+    type: object
+  internal_handler.loginRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    type: object
+  internal_handler.productRequest:
+    properties:
+      description:
+        type: string
+      name:
+        type: string
+      price:
+        type: number
+    type: object
+  internal_handler.refreshRequest:
+    properties:
+      refreshToken:
+        type: string
+    type: object
+  internal_handler.registerRequest:
+    properties:
+      email:
+        type: string
+      name:
+        type: string
+      password:
+        type: string
+    type: object
+  internal_handler.updateCartItemRequest:
+    properties:
+      quantity:
+        type: integer
+    type: object
+info:
+  contact: {}
+  description: Backend Go do Little Store (paridade com LittleStoreBackend .NET).
+  title: Little Store API
+  version: "1.0"
+paths:
+  /api/v1/auth/login:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Credenciais
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/internal_handler.loginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_model.AuthResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_httputil.ErrorBody'
+        "401":
+          description: Unauthorized
+      summary: Autentica e retorna tokens
+      tags:
+      - Auth
+  /api/v1/auth/logout:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Refresh token
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/internal_handler.refreshRequest'
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_httputil.ErrorBody'
+      summary: Revoga o refresh token
+      tags:
+      - Auth
+  /api/v1/auth/me:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_model.User'
+        "401":
+          description: Unauthorized
+      security:
+      - BearerAuth: []
+      summary: Perfil do usuário autenticado
+      tags:
+      - Auth
+  /api/v1/auth/refresh:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Refresh token
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/internal_handler.refreshRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_model.TokenResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_httputil.ErrorBody'
+        "401":
+          description: Unauthorized
+      summary: Rotaciona o refresh token
+      tags:
+      - Auth
+  /api/v1/auth/register:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Dados do usuário
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/internal_handler.registerRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_model.AuthResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_httputil.ErrorBody'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_httputil.ErrorBody'
+      summary: Cria conta e retorna tokens
+      tags:
+      - Auth
+  /api/v1/cart:
+    delete:
+      responses:
+        "204":
+          description: No Content
+        "401":
+          description: Unauthorized
+      security:
+      - BearerAuth: []
+      summary: Esvazia o carrinho
+      tags:
+      - Cart
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_model.Cart'
+        "401":
+          description: Unauthorized
+      security:
+      - BearerAuth: []
+      summary: Carrinho do usuário autenticado
+      tags:
+      - Cart
+  /api/v1/cart/items:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Item
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/internal_handler.addCartItemRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_model.CartItem'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_httputil.ErrorBody'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_httputil.ErrorBody'
+      security:
+      - BearerAuth: []
+      summary: Adiciona produto ao carrinho (soma quantidade se já existir)
+      tags:
+      - Cart
+  /api/v1/cart/items/{id}:
+    delete:
+      parameters:
+      - description: ID do item
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+      security:
+      - BearerAuth: []
+      summary: Remove um item do carrinho
+      tags:
+      - Cart
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: ID do item
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Quantidade
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/internal_handler.updateCartItemRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_model.CartItem'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_httputil.ErrorBody'
+        "404":
+          description: Not Found
+      security:
+      - BearerAuth: []
+      summary: Atualiza a quantidade de um item do carrinho
+      tags:
+      - Cart
+  /api/v1/favorites:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_model.Product'
+            type: array
+        "401":
+          description: Unauthorized
+      security:
+      - BearerAuth: []
+      summary: Lista produtos favoritos
+      tags:
+      - Favorites
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Produto
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/internal_handler.addFavoriteRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_model.Product'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_httputil.ErrorBody'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_httputil.ErrorBody'
+      security:
+      - BearerAuth: []
+      summary: Adiciona produto aos favoritos
+      tags:
+      - Favorites
+  /api/v1/favorites/{productId}:
+    delete:
+      parameters:
+      - description: ID do produto
+        in: path
+        name: productId
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+      security:
+      - BearerAuth: []
+      summary: Remove produto dos favoritos
+      tags:
+      - Favorites
+    get:
+      parameters:
+      - description: ID do produto
+        in: path
+        name: productId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: boolean
+            type: object
+        "401":
+          description: Unauthorized
+      security:
+      - BearerAuth: []
+      summary: Verifica se o produto é favorito
+      tags:
+      - Favorites
+  /api/v1/orders:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_model.OrderSummary'
+            type: array
+        "401":
+          description: Unauthorized
+      security:
+      - BearerAuth: []
+      summary: Lista pedidos do usuário
+      tags:
+      - Orders
+  /api/v1/orders/{id}:
+    get:
+      parameters:
+      - description: ID do pedido
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_model.OrderDetail'
+        "404":
+          description: Not Found
+      security:
+      - BearerAuth: []
+      summary: Detalhe de um pedido
+      tags:
+      - Orders
+  /api/v1/orders/checkout:
+    post:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_model.OrderDetail'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_httputil.ErrorBody'
+      security:
+      - BearerAuth: []
+      summary: Finaliza o carrinho e cria um pedido
+      tags:
+      - Orders
+  /api/v1/products:
+    get:
+      parameters:
+      - description: Termo de busca
+        in: query
+        name: search
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_model.Product'
+            type: array
+        "401":
+          description: Unauthorized
+      security:
+      - BearerAuth: []
+      summary: Lista produtos (busca opcional por nome ou descrição)
+      tags:
+      - Products
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Produto
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/internal_handler.productRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_model.Product'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_httputil.ErrorBody'
+      security:
+      - BearerAuth: []
+      summary: Cria um produto
+      tags:
+      - Products
+  /api/v1/products/{id}:
+    delete:
+      parameters:
+      - description: ID do produto
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+      security:
+      - BearerAuth: []
+      summary: Remove um produto
+      tags:
+      - Products
+    get:
+      parameters:
+      - description: ID do produto
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_model.Product'
+        "404":
+          description: Not Found
+      security:
+      - BearerAuth: []
+      summary: Detalhe de um produto
+      tags:
+      - Products
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: ID do produto
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Produto
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/internal_handler.productRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_model.Product'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_william-franco_little-store-backend_internal_httputil.ErrorBody'
+        "404":
+          description: Not Found
+      security:
+      - BearerAuth: []
+      summary: Atualiza um produto
+      tags:
+      - Products
+  /health:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Health check
+      tags:
+      - Health
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

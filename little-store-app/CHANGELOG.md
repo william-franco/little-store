@@ -12,6 +12,9 @@ All notable changes to this project are documented in this file.
 - Expanded unit tests on selected apps to improve line coverage (repositories, use cases, and models).
 - Commit: :test_tube: Migrated unit tests from Mockito to Mocktail and expanded coverage.
 
+- Limited Flutter CI to `little-store-app/**` path filters; removed the `backend-integration` job that ran .NET integration tests.
+- Commit: :construction_worker: Split Flutter and Go backend CI workflows.
+
 ## 2026-12-12
 
 - Aligned with Flutter 3.50 stable / Dart ^3.14.3 (test_version baseline); JDK 25 unchanged.

@@ -1,0 +1,21 @@
+# Binários e artefatos de build
+bin/
+*.exe
+*.test
+*.out
+coverage.out
+
+# Banco SQLite local
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Variáveis de ambiente
+.env
+.env.*
+
+# IDE e SO
+.idea/
+.vscode/
+.DS_Store

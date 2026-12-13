@@ -1,27 +1,20 @@
 name: Flutter CI
 
-on: [push]
+on:
+  push:
+    paths:
+      - "little-store-app/**"
+      - ".github/workflows/flutter_ci.yml"
+  pull_request:
+    paths:
+      - "little-store-app/**"
+      - ".github/workflows/flutter_ci.yml"
 
 defaults:
   run:
     working-directory: little-store-app
 
 jobs:
-  backend-integration:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v5
-
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: "10.0.x"
-
-      - name: Run backend integration tests
-        working-directory: LittleStoreBackend/LittleStoreBackend.IntegrationTests
-        run: dotnet test --configuration Release
-
   build:
     runs-on: ubuntu-latest
     steps:
