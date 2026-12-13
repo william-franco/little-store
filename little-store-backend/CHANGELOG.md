@@ -11,3 +11,6 @@
 - Removed the unused nested `.github/workflows` under the backend folder (GitHub Actions only loads repo-root workflows).
 - Commit: :construction_worker: Split Flutter and Go backend CI workflows.
 
+- Swagger CI job uses `go mod download` and `go run swag` so `swag init` works on GitHub Actions runners.
+- Commit: :construction_worker: Fix Go backend swagger CI job.
+

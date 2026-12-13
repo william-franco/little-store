@@ -44,8 +44,8 @@ jobs:
         with:
           go-version-file: little-store-backend/go.mod
           cache-dependency-path: little-store-backend/go.sum
-      - run: go install github.com/swaggo/swag/cmd/swag@v1.16.4
-      - run: swag init -g cmd/api/main.go -o docs --parseDependency --parseInternal
+      - run: go mod download
+      - run: go run github.com/swaggo/swag/cmd/swag@v1.16.4 init -g cmd/api/main.go -o docs --parseDependency --parseInternal
       - run: git diff --exit-code docs/
 
   docker:
