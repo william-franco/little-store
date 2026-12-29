@@ -71,11 +71,13 @@ void main() {
   test('updateQuantity retorna sucesso em HTTP 200', () async {
     when(() => mockConnection.isConnected).thenReturn(true);
     when(
-      () => mockHttp.putData(path: any(named: 'path'), body: any(named: 'body')),
+      () => mockHttp.putData(
+        path: any(named: 'path'),
+        body: any(named: 'body'),
+      ),
     ).thenAnswer((_) async => (statusCode: 200, data: null, error: null));
 
-    final result =
-        await repository.updateQuantity(itemId: 3, quantity: 5);
+    final result = await repository.updateQuantity(itemId: 3, quantity: 5);
 
     expect(result, isA<SuccessResult>());
     verify(
@@ -88,9 +90,8 @@ void main() {
 
   test('removeItem retorna erro quando API falha', () async {
     when(() => mockConnection.isConnected).thenReturn(true);
-    when(() => mockHttp.deleteData(path: any(named: 'path'))).thenAnswer(
-      (_) async => (statusCode: 500, data: null, error: 'err'),
-    );
+    when(() => mockHttp.deleteData(path: any(named: 'path')))
+        .thenAnswer((_) async => (statusCode: 500, data: null, error: 'err'));
 
     final result = await repository.removeItem(9);
 

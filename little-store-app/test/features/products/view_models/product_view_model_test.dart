@@ -35,7 +35,10 @@ void main() {
     });
 
     test('starts in InitialState', () {
-      expect(viewModel.state, isA<InitialState<List<ProductModel>, ProductException>>());
+      expect(
+        viewModel.state,
+        isA<InitialState<List<ProductModel>, ProductException>>(),
+      );
     });
 
     test('loadProducts emits Loading then Success', () async {
@@ -59,24 +62,32 @@ void main() {
       await viewModel.loadProducts();
 
       expect(states.length, 2);
-      expect(states[0], isA<LoadingState<List<ProductModel>, ProductException>>());
-      expect(states[1], isA<SuccessState<List<ProductModel>, ProductException>>());
+      expect(
+        states[0],
+        isA<LoadingState<List<ProductModel>, ProductException>>(),
+      );
+      expect(
+        states[1],
+        isA<SuccessState<List<ProductModel>, ProductException>>(),
+      );
     });
 
     test('loadProducts emits ErrorState on ErrorResult', () async {
-      when(() => repository.findProducts(search: any(named: 'search'))).thenAnswer(
-        (_) async => ErrorResult(error: ProductException('failed')),
-      );
+      when(
+        () => repository.findProducts(search: any(named: 'search')),
+      ).thenAnswer((_) async => ErrorResult(error: ProductException('failed')));
 
       await viewModel.loadProducts();
 
-      expect(viewModel.state, isA<ErrorState<List<ProductModel>, ProductException>>());
+      expect(
+        viewModel.state,
+        isA<ErrorState<List<ProductModel>, ProductException>>(),
+      );
     });
 
     test('addToCart returns true when repository succeeds', () async {
-      when(
-        () => repository.addToCart(productId: any(named: 'productId')),
-      ).thenAnswer((_) async => const SuccessResult(value: null));
+      when(() => repository.addToCart(productId: any(named: 'productId')))
+          .thenAnswer((_) async => const SuccessResult(value: null));
 
       final result = await viewModel.addToCart(42);
 

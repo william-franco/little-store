@@ -54,9 +54,8 @@ void main() {
   test('findProducts com busca codifica query na URL', () async {
     when(() => mockConnection.isConnected).thenReturn(true);
     final searchPath = '${ApiConstant.products}?search=cafe+gelo';
-    when(() => mockHttp.getData(path: searchPath)).thenAnswer(
-      (_) async => (statusCode: 200, data: [], error: null),
-    );
+    when(() => mockHttp.getData(path: searchPath))
+        .thenAnswer((_) async => (statusCode: 200, data: [], error: null));
 
     await repository.findProducts(search: 'cafe gelo');
 
@@ -69,9 +68,6 @@ void main() {
     final result = await repository.addToCart(productId: 1);
 
     expect(result, isA<ErrorResult>());
-    expect(
-      (result as ErrorResult).error,
-      isA<ProductException>(),
-    );
+    expect((result as ErrorResult).error, isA<ProductException>());
   });
 }

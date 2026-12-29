@@ -6,7 +6,7 @@ Loja simples full-stack para o usuário final: catálogo de produtos, carrinho, 
 
 | Camada | Tecnologia | Descrição |
 |--------|------------|-----------|
-| App | Flutter 3.12+ | Interface do cliente (login, produtos, carrinho, perfil) |
+| App | Dart SDK ^3.14.4 | Interface do cliente (login, produtos, carrinho, perfil) |
 | API | .NET 10 Minimal API | REST monolítica com JWT, carrinho, pedidos e favoritos |
 | Banco | SQLite + EF Core | Migrations automáticas; arquivo `little_store.db` |
 
@@ -28,7 +28,7 @@ Documentação complementar:
 ## Pré-requisitos
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- [Flutter 3.12+](https://flutter.dev/docs/get-started/install)
+- [Dart SDK ^3.14.4](https://dart.dev/get-dart) (via [Flutter SDK](https://flutter.dev/docs/get-started/install))
 
 ## Quick start
 
